@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Directory</title>
+</head>
+<body>
+    <h1>Employee Directory</h1>
+
+    <ul>
+        {% for emp in myobj %}
+            <li>
+                <strong>{{ emp.name }}</strong> –
+                {{ emp.title }} –
+                ₹{{ emp.salary }}
+                {% if emp.full_time %}
+                    <span style="color: green; font-weight: bold;">Full-Time</span>
+                {% else %}
+                    <span style="color: red; font-weight: bold;">Part-Time</span>
+                {% endif %}
+            </li>
+        {% empty %}
+            <li>No employees available.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
